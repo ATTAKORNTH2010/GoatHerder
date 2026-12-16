@@ -1,5 +1,9 @@
 # GOATHERDER | เด็กเลี้ยงแพะ — Royal Enfield Riders Community Thailand
 
+**Live Prototype:** https://goatherder-community-connect.vercel.app
+
+> Prototype เท่านั้น: สมาชิก โพสต์ และ Waypoint ทั้งหมดเก็บใน localStorage ของเบราว์เซอร์แต่ละเครื่อง ไม่มีการส่งไปที่เซิร์ฟเวอร์และไม่แชร์ระหว่างผู้ใช้ — อย่าใช้รหัสผ่านจริงตอนสมัครสมาชิก
+
 Prototype Web Application สำหรับคอมมูนิตี้คนรักรถจักรยานยนต์ **Royal Enfield** ประเทศไทย (`#เด็กเลี้ยงแพะ`) ออกแบบและพัฒนาจากผลการศึกษา Customer Journey ของเว็บคอมมูนิตี้สายทัวร์ริ่ง รองรับการแสดงผลแบบ **Responsive** ทั้ง Desktop, Tablet และ Mobile พร้อมธีมสีและฟอนต์ตามอัตลักษณ์ของ [Royal Enfield Thailand](https://www.royalenfield.com/th/th/motorcycles/)
 
 ## ฟีเจอร์หลัก (Key Features)
@@ -46,5 +50,12 @@ npm run dev
 # 3. ตรวจสอบ TypeScript และสร้างไฟล์ Production Build (dist/)
 npm run build
 ```
+
+## การ Deploy (Vercel)
+
+- โปรเจกต์ Vercel `goatherder-community-connect` เชื่อมกับ repository นี้
+- Push หรือ merge เข้า `main` จะ deploy ขึ้น Production: https://goatherder-community-connect.vercel.app
+- Push เข้า branch อื่น หรือเปิด Pull Request จะได้ Preview deployment
+- ค่า build กำหนดไว้ใน `vercel.json`: install `npm ci`, build `npm run build`, output `dist`
 
 > พัฒนาด้วย React 18, TypeScript, Tailwind CSS, Leaflet และ Webpack 5 (Pure JS Toolchain รองรับสภาพแวดล้อม Windows ที่เปิดใช้งาน Application Control)
