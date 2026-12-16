@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Royal Enfield Thailand Brand Palette */
+  --re-black: #000000;
+  --re-bg: #0b0b0b;
+  --re-surface: #141414;
+  --re-surface-elevated: #1c1c1c;
+  --re-border: #2c2c2c;
+  --re-red: #da291c;
+  --re-red-hover: #b81f14;
+  --re-brass: #c9a45c;
+  --re-white: #ffffff;
+  --re-silver: #d4d4d8;
+  --re-muted: #9ca3af;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans Thai', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--re-bg);
+    color: var(--re-white);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--re-bg);
+    color: var(--re-white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .re-heading {
+    font-family: 'Kanit', 'Montserrat', 'Noto Sans Thai', sans-serif;
+    letter-spacing: 0.01em;
+  }
+}
+
+.font-display {
+  font-family: 'Montserrat', 'Oswald', 'Kanit', sans-serif;
+}
+
+.font-heading {
+  font-family: 'Kanit', 'Montserrat', 'Noto Sans Thai', sans-serif;
+}
+
+.font-mono-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Royal Enfield Signature Sharp Button Hover */
+.re-btn-primary {
+  background-color: #da291c;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: background-color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+}
+
+.re-btn-primary:hover {
+  background-color: #b81f14;
+  box-shadow: 0 0 24px rgba(218, 41, 28, 0.35);
+}
+
+.re-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2f2f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #da291c;
+}
+
+/* Leaflet Dark Royal Enfield Overrides */
+.leaflet-container {
+  background: #0c0d0f !important;
+  font-family: 'Noto Sans Thai', 'Montserrat', sans-serif !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #2c2c2c !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #2c2c2c !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 32px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #da291c !important;
+  color: #ffffff !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #141414 !important;
+  color: #ffffff !important;
+  border: 1px solid #303030 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 230px;
+}
+
+.leaflet-popup-tip {
+  background: #141414 !important;
+  border: 1px solid #303030 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #9ca3af !important;
+  top: 8px !important;
+  right: 8px !important;
+  font-size: 18px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #da291c !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(11, 11, 11, 0.78) !important;
+  color: #71717a !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #a1a1aa !important;
+}
+
+/* Animated Motorcycle Beacon Pulse */
+@keyframes motoPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+}
+
+.moto-beacon-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2px solid #da291c;
+  background: rgba(218, 41, 28, 0.22);
+  animation: motoPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Hide scrollbars cleanly for horizontal pill filters */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
