@@ -94,6 +94,11 @@
   font-family: 'Noto Sans Thai', 'Montserrat', sans-serif !important;
 }
 
+/* Dark Expedition basemap: recolours the tile layer only, not routes or markers */
+.tiles-dark {
+  filter: invert(1) hue-rotate(180deg) saturate(0.45) brightness(0.85) contrast(0.95);
+}
+
 .leaflet-control-zoom {
   border: 1px solid #2c2c2c !important;
   border-radius: 4px !important;

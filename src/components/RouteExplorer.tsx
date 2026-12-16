@@ -91,11 +91,16 @@ const WAYPOINT_META: Record<
   },
 };
 
-const TILE_CONFIG: Record<Exclude<MapTileMode, 'vector'>, { url: string; attribution: string; label: string }> = {
+const TILE_CONFIG: Record<
+  Exclude<MapTileMode, 'vector'>,
+  { url: string; attribution: string; label: string; className?: string }
+> = {
+  // OpenStreetMap tiles darkened with CSS (see .tiles-dark), because CARTO's dark tiles now need an API key.
   dark: {
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap',
     label: 'Dark Expedition',
+    className: 'tiles-dark',
   },
   topo: {
     url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
@@ -594,6 +599,7 @@ export const RouteExplorer: React.FC = () => {
     const cfg = TILE_CONFIG[tileMode];
     tileLayerRef.current = L.tileLayer(cfg.url, {
       attribution: cfg.attribution,
+      className: cfg.className,
       maxZoom: 18,
     }).addTo(map);
 
