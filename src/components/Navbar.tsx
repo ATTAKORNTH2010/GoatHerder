@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
             </button>
 
             {/* Desktop Center Navigation */}
-            <nav className="hidden lg:flex items-center gap-1" aria-label="เมนูหลัก">
+            <nav className="hidden xl:flex items-center gap-0.5" aria-label="เมนูหลัก">
               {navItems.map((item) => {
                 const active = activeTab === item.id;
                 return (
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
                     key={item.id}
                     type="button"
                     onClick={() => handleNav(item.id)}
-                    className={`relative px-3.5 py-2 text-sm font-medium rounded-sm flex items-center gap-1.5 transition ${
+                    className={`relative px-2.5 py-2 text-sm font-medium rounded-sm flex items-center gap-1.5 whitespace-nowrap transition ${
                       active
                         ? 'text-white bg-[#1A1A1A]'
                         : 'text-zinc-400 hover:text-white hover:bg-[#141414]'
@@ -104,7 +104,7 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleNav('admin')}
-                  className={`relative px-3.5 py-2 text-sm font-medium rounded-sm flex items-center gap-1.5 transition ${
+                  className={`relative px-2.5 py-2 text-sm font-medium rounded-sm flex items-center gap-1.5 whitespace-nowrap transition ${
                     activeTab === 'admin'
                       ? 'text-white bg-[#241313]'
                       : 'text-[#ff786e] hover:text-white hover:bg-[#1f1212]'
@@ -178,7 +178,7 @@ export const Navbar: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleNav('admin')}
-                      className="lg:hidden p-2 rounded-sm bg-[#241313] border border-[#DA291C]/50 text-[#ff786e]"
+                      className="xl:hidden p-2 rounded-sm bg-[#241313] border border-[#DA291C]/50 text-[#ff786e]"
                       title="แผงควบคุม Admin"
                     >
                       <ShieldCheck className="w-4 h-4" />
@@ -198,8 +198,8 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
 
-          {/* Tablet Secondary Nav Strip (md to lg) */}
-          <div className="hidden md:flex lg:hidden items-center gap-1 pb-2 overflow-x-auto no-scrollbar">
+          {/* Tablet Secondary Nav Strip (md to xl) */}
+          <div className="hidden md:flex xl:hidden items-center gap-1 pb-2 overflow-x-auto no-scrollbar">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (

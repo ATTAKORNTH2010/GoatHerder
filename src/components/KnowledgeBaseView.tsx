@@ -447,7 +447,7 @@ export const KnowledgeBaseView: React.FC = () => {
 
           {/* Interactive Pre-Ride Checklist */}
           <div className="lg:col-span-5">
-            <div className="bg-[#141414] border border-[#2C2C2C] rounded-sm p-4 sm:p-5 space-y-4 sticky top-20">
+            <div className="bg-[#141414] border border-[#2C2C2C] rounded-sm p-4 sm:p-5 space-y-4 sticky top-28 xl:top-20">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-display uppercase tracking-widest text-[#C9A45C] font-bold">
